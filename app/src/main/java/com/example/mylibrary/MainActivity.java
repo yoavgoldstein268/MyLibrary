@@ -28,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseFirestore db;
     EditText etBook, etAuthor, etPages,etRead;
     TextView tvStatus;
+    Button btnSave,btnLoad;
     String loadedTitle = "";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,8 +49,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-        Button btnSave=findViewById(R.id.btnSave);
-        Button btnLoad=findViewById(R.id.btnLoad);
+         btnSave=findViewById(R.id.btnSave);
+         btnLoad=findViewById(R.id.btnLoad);
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v){
@@ -107,7 +108,15 @@ public class MainActivity extends AppCompatActivity {
                 tvStatus.setText("קראת " + read + " מתוך " + pages +
                         " עמודים. התקדמות: " + percent + "%");            }
         });
+        btnLoad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v){
+                loadBook();
+            }
+        });
 
+    }
+    void loadBook() {
         btnLoad.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v){
