@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -29,6 +30,9 @@ public class MainActivity extends AppCompatActivity {
     EditText etBook, etAuthor, etPages,etRead;
     TextView tvStatus;
     Button btnSave,btnLoad;
+
+    String uid;
+
     String loadedTitle = "";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         db = FirebaseFirestore.getInstance();
+        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -89,7 +94,8 @@ public class MainActivity extends AppCompatActivity {
 
                 tvStatus.setText("שומר...");
 
-                db.collection("books").document("current").set(book)
+                db.collection("users").document(uid)
+                        .set(book)
                         .addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void unused) {
@@ -122,7 +128,8 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v){
                 tvStatus.setText("טוען...");
 
-                db.collection("books").document("current").get()
+                db.collection("users").document(uid)
+                        .get()
                         .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
                             @Override
                             public void onSuccess(DocumentSnapshot doc) {
