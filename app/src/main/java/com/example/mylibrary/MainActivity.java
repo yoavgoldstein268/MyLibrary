@@ -1,5 +1,6 @@
 package com.example.mylibrary;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -28,7 +29,7 @@ import java.util.Map;
 public class MainActivity extends AppCompatActivity {
     FirebaseFirestore db;
     EditText etBook, etAuthor, etPages,etRead;
-    TextView tvStatus;
+    TextView tvStatus,tvUser;
     Button btnSave,btnLoad;
 
     String uid;
@@ -51,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
         etPages = findViewById(R.id.etPages);
         etRead = findViewById(R.id.etRead);
         tvStatus = findViewById(R.id.tvStatus);
+        tvUser = findViewById(R.id.tvUser);
 
 
 
@@ -120,7 +122,17 @@ public class MainActivity extends AppCompatActivity {
                 loadBook();
             }
         });
-
+        Button btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FirebaseAuth.getInstance().signOut();
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+        tvUser.setText("מחובר כ-"+FirebaseAuth.getInstance().getCurrentUser().getEmail());
     }
     void loadBook() {
         btnLoad.setOnClickListener(new View.OnClickListener() {

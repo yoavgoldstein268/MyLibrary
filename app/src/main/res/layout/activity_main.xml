@@ -75,6 +75,16 @@
         android:text="עוד לא נשמר כלום">
 
     </TextView>
-
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="התנתקות"></Button>
+<TextView
+    android:id="@+id/tvUser"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="18sp"
+    android:text="מחבר כ"></TextView>
 
 </LinearLayout>
